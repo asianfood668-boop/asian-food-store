@@ -10,5 +10,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "asian-food-db"
-database_id = "ISI_DATABASE_ID_DARI_CLOUDFLARE"
+database_id = "0d487afd-3a72-4905-88ea-cb2b78675506"
 migrations_dir = "migrations"
