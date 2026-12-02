@@ -1,12 +1,14 @@
 name = "asian-food-store"
-compatibility_date = "2026-11-28"
-pages_build_output_dir = "./public"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "asian-food-db"
-database_id = "GANTI_DENGAN_DATABASE_ID_DARI_CLOUDFLARE"
-
-[[r2_buckets]]
-binding = "IMAGES"
-bucket_name = "asian-food-images"
+database_id = "ISI_DATABASE_ID_DARI_CLOUDFLARE"
+migrations_dir = "migrations"
