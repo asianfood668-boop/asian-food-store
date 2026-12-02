@@ -1,1 +1,37 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#263328;background:#f7f8f4}.top{height:76px;padding:14px max(5%,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff}.brand{font-weight:800;letter-spacing:2px;color:#536f53}.brand span{display:block;font-size:10px;letter-spacing:.4px;font-weight:400;margin-top:4px;color:#788477}.admin-link{color:#536f53;text-decoration:none;font-size:13px}.hero{padding:65px 7%;background:linear-gradient(120deg,#dfe9d9,#f1f3e9);min-height:290px}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:8px 0 14px;color:#344c36}.hero p{color:#536653}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:bold;color:#789176}h1,h2,p{margin-top:0}.primary{display:inline-block;border:0;border-radius:7px;background:#536f53;color:white;padding:12px 18px;text-decoration:none;font-weight:bold;cursor:pointer}main{max-width:1100px;margin:38px auto;padding:0 18px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2,.cart h2{margin:0 0 4px}.section-head span{font-size:12px;color:#7b8578}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.product{background:#fff;border:1px solid #e7ebe3;border-radius:12px;overflow:hidden}.product img{width:100%;height:155px;object-fit:cover;background:#e8eee4}.product .pad{padding:14px}.product h3{font-size:16px;margin:0 0 7px}.product p{font-size:13px;line-height:1.5;color:#718071;min-height:38px}.price{font-weight:bold;color:#536f53;margin-bottom:12px}.product button{width:100%}.cart{margin:38px 0;background:#fff;border:1px solid #e7ebe3;border-radius:12px;padding:20px}.cart h2{margin-bottom:16px}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ea;font-size:14px}.cart-line button{border:0;background:none;color:#a44;cursor:pointer}.cart-total{display:flex;justify-content:space-between;padding:16px 0;font-size:17px}footer{text-align:center;background:#e9eee5;padding:26px;color:#627260;font-size:12px}footer p{margin:6px 0 0}@media(max-width:520px){.hero{padding:48px 22px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+
+/* TEMA PREMIUM ASIAN FOOD */
+body {
+  background: #FFFDF5 !important;
+  color: #20352D !important;
+}
+
+header, nav {
+  background: #075B46 !important;
+  color: #FFFFFF !important;
+}
+
+button, .btn, a.button {
+  background: #075B46 !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+}
+
+button:hover, .btn:hover {
+  background: #064735 !important;
+}
+
+.product-card, .cart-line, form {
+  background: #FFFFFF !important;
+  border: 1px solid #E8DFC9 !important;
+  border-radius: 16px !important;
+}
+
+h1, h2, h3 {
+  color: #075B46 !important;
+}
+
+.price {
+  color: #B18A42 !important;
+  font-weight: bold;
+}
