@@ -1,0 +1,10 @@
+const enc = new TextEncoder();
+function b64url(input) { let bytes = typeof input === 'string' ? enc.encode(input) : input; let binary=''; for (const b of bytes) binary += String.fromCharCode(b); return btoa(binary).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_'); }
+function unb64url(s) { s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return atob(s); }
+async function sign(value, secret) { const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']); return b64url(await crypto.subtle.sign('HMAC',key,enc.encode(value))); }
+export async function makeSession(secret) { const payload=b64url(JSON.stringify({exp:Date.now()+7*24*60*60*1000,role:'admin'})); return payload+'.'+await sign(payload,secret); }
+export async function isAdmin(request, env) { const cookie=request.headers.get('Cookie')||''; const match=cookie.match(/(?:^|;\s*)af_admin=([^;]+)/); if(!match||!env.SESSION_SECRET)return false; const [payload,sig]=match[1].split('.'); if(!payload||!sig)return false; const expected=await sign(payload,env.SESSION_SECRET); if(sig!==expected)return false; try { const data=JSON.parse(unb64url(payload)); return data.role==='admin'&&data.exp>Date.now(); } catch { return false; } }
+export function json(data,status=200,headers={}) { return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}}); }
+export function cookieHeader(value,maxAge=604800) { return `af_admin=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`; }
+export function productOut(row) { return {id:row.id,name:row.name,category:row.category,price:row.price,stock:row.stock,weight:row.weight,description:row.description||'',variants:JSON.parse(row.variants||'[]'),image_key:row.image_key||null,image_url:row.image_key?'/media/'+row.image_key.split('/').map(encodeURIComponent).join('/'):'',active:!!row.active}; }
+export function validText(v,max=200){return typeof v==='string'&&v.trim().length>0&&v.length<=max;}
